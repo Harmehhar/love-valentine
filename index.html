@@ -54,15 +54,43 @@
 
     <div class="price">₹199</div>
 
-    <a class="btn" href="#">
-      Pay ₹199 & Continue ❤️
-    </a>
+    <!-- PAYMENT BUTTON -->
+<button id="pay-btn" class="btn">
+  Pay ₹199 & Continue ❤️
+</button>
 
-    <div class="small">
-      Secure UPI • Cards • Net Banking<br>
-      Powered by Razorpay
-    </div>
-  </div>
+<div class="small">
+  Secure UPI • Cards • Net Banking<br>
+  Powered by Razorpay
+</div>
+
+<!-- RAZORPAY SCRIPT -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+  document.getElementById("pay-btn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    var options = {
+      key: "rzp_test_SDLnP2XYkAwiYs", // 🔴 PUT YOUR TEST KEY HERE
+      amount: 19900, // ₹199 in paise
+      currency: "INR",
+      name: "Love Valentine 💖",
+      description: "Unlock your special Valentine page",
+      handler: function (response) {
+        // SUCCESS → REDIRECT
+        window.location.href =
+          "https://willyoubemyvalentine.fun/?from=Love%20Valentine";
+      },
+      theme: {
+        color: "#ff4d6d"
+      }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+  });
+</script>
 
 </body>
 </html>
